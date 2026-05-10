@@ -1,0 +1,40 @@
+@Service
+public class RestaurantService {
+
+    private final RestaurantRepository restaurantRepository;
+
+    public RestaurantService(RestaurantRepository restaurantRepository) {
+        this.restaurantRepository = restaurantRepository;
+    }
+
+    public Restaurant create(Restaurant restaurant) {
+        return restaurantRepository.save(restaurant);
+    }
+
+    public List<Restaurant> getAll() {
+        return restaurantRepository.findAll();
+    }
+
+    public Restaurant getById(Long id) {
+        return restaurantRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Restaurant not found"));
+    }
+
+    public Restaurant update(Long id, Restaurant newRestaurant) {
+        Restaurant restaurant = getById(id);
+
+        restaurant.setName(newRestaurant.getName());
+        restaurant.setAddress(newRestaurant.getAddress());
+        restaurant.setRating(newRestaurant.getRating());
+
+        return restaurantRepository.save(restaurant);
+    }
+
+    public void delete(Long id) {
+        restaurantRepository.deleteById(id);
+    }
+
+    public List<Restaurant> findByMinRating(Double rating) {
+        return restaurantRepository.findByRatingGreaterThanEqual(rating);
+    }
+}
